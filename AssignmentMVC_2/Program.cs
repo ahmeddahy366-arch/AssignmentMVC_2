@@ -1,3 +1,8 @@
+using Assignment_MVC_2.Context;
+using AssignmentMVC_2.Repositorys.Classes;
+using AssignmentMVC_2.Repositorys.Interface;
+using Microsoft.EntityFrameworkCore;
+
 namespace AssignmentMVC_2
 {
     public class Program
@@ -8,6 +13,11 @@ namespace AssignmentMVC_2
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IplanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMemberShipResporty, MemberShipResporty>();
+            builder.Services.AddDbContext<GymDbContext>(option=>
+            option.UseSqlServer(builder.Configuration.GetConnectionString("DefualtConnection"))
+            );
 
             var app = builder.Build();
 

@@ -6,9 +6,9 @@ namespace Assignment_MVC_2.Context
 {
     public class GymDbContext:DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options):base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymMangamente;Trusted_Connection=True;TrustServerCertificate=True;");
+            
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
