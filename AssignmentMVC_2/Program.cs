@@ -1,6 +1,8 @@
 using Assignment_MVC_2.Context;
 using AssignmentMVC_2.Repositorys.Classes;
 using AssignmentMVC_2.Repositorys.Interface;
+using AssignmentMVC_2.Services.Interfaces;
+using AssignmentMVC_2.Services.Classes;
 using Microsoft.EntityFrameworkCore;
 
 namespace AssignmentMVC_2
@@ -15,6 +17,10 @@ namespace AssignmentMVC_2
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IplanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipResporty, MemberShipResporty>();
+            builder.Services.AddScoped<IplanService,PlanService>();
+            builder.Services.AddScoped<IMemberServces, MemberSerivces>();
+            builder.Services.AddScoped<IMembersRepositry, MembersRepositry>();
+
             builder.Services.AddDbContext<GymDbContext>(option=>
             option.UseSqlServer(builder.Configuration.GetConnectionString("DefualtConnection"))
             );

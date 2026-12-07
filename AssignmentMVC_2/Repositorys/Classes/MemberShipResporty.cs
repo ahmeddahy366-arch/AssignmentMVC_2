@@ -16,7 +16,7 @@ namespace AssignmentMVC_2.Repositorys.Classes
         public async Task<bool> AnyAsync(Expression<Func<MemberShip,bool>> expression,CancellationToken ct=default)
         {
 
-            var AnyBlan = await _gymDb.MemberShips.AnyAsync();
+            var AnyBlan = await _gymDb.MemberShips.AnyAsync(expression, ct);
             return (AnyBlan);
         }
     }
