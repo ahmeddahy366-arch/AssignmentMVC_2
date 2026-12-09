@@ -29,9 +29,32 @@ namespace AssignmentMVC_2.Repositorys.Classes
             return await _context.Members.AnyAsync(predicate, ct);
         }
 
+        public async Task<bool> Delete(int id, CancellationToken ct = default)
+        {
+            var resualt = await _context.Members.FindAsync(id,ct);
+            _context.Remove(resualt);
+           
+           return await SaveChangesAsync()>0;
+        }
+
+        public async Task<Member?> GetMemberById(int id, CancellationToken ct = default)
+        {
+            return await _context.Members.FindAsync(id, ct);
+        }
+
         public async Task<Member?> GetMemberByIdAsync(int id, CancellationToken ct = default)
         {
             return await _context.Members.Include(m => m.MemberShip).ThenInclude(m=>m.Plan).FirstOrDefaultAsync(m => m.Id == id, ct);
+        }
+
+      
+
+        public async Task<bool> UpdateMemberAsync(Member member, CancellationToken ct = default)
+        {
+            _context.Update(member);
+           return await  SaveChangesAsync() > 0;
+
+
         }
 
         async Task<IEnumerable<Member>> IMembersRepositry.GetMembersAsync(CancellationToken ct)

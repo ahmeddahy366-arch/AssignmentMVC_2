@@ -3,7 +3,7 @@
     public class MemberDetailsViewModel : MemberViewModel
     {
         public string Address { get; set; }
-        public string DateOfBairth { get; set; }
+        public string DateOfBirth { get; set; }
 
         public string? PlanName { get; set; }    
         public string? MembershipStatus { get; set; }

@@ -1,6 +1,7 @@
 using AssignmentMVC_2.Repositorys.Interface;
 using AssignmentMVC_2.Services.Interfaces;
 using AssignmentMVC_2.ViewModel;
+using AutoMapper;
 
 namespace AssignmentMVC_2.Services.Classes
 {
@@ -8,25 +9,19 @@ namespace AssignmentMVC_2.Services.Classes
     {
         private readonly IplanRepository _iplanRepository;
         private readonly IMemberShipResporty _memberShipResporty;
+        private readonly IMapper _mapper;
 
-        public PlanService(IplanRepository iplanRepository, IMemberShipResporty memberShipResporty)
+        public PlanService(IplanRepository iplanRepository, IMemberShipResporty memberShipResporty,IMapper mapper)
         {
             _iplanRepository = iplanRepository;
             _memberShipResporty = memberShipResporty;
+            this._mapper = mapper;
         }
 
         public async Task<List<PlanViewModel>> GetPlansAsync(CancellationToken ct)
         {
             var plans = await _iplanRepository.GetPlansAsync(ct);
-            return plans.Select(p => new PlanViewModel
-            {
-                Id = p.Id,
-                NamePlan = p.Name,
-                Price = p.Price,
-                DurationDays = p.DurationDays,
-                Description = p.Description,
-                IsActive = p.IsActive
-            }).ToList();
+           return _mapper.Map<List<PlanViewModel>>(plans);
         }
 
         public async Task<EditPlanViewModel> PlanAsync(int id, CancellationToken ct)
