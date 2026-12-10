@@ -51,7 +51,7 @@ namespace AssignmentMVC_2.Repositorys.Classes
 
         public async Task<bool> UpdateMemberAsync(Member member, CancellationToken ct = default)
         {
-            _context.Update(member);
+            _context.Members.Update(member);
            return await  SaveChangesAsync() > 0;
 
 

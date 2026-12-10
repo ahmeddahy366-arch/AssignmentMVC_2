@@ -1,4 +1,5 @@
-﻿using Assignment_MVC_2.Entity;
+﻿using Assignment_MVC_2.Enm;
+using Assignment_MVC_2.Entity;
 using AssignmentMVC_2.ViewModel;
 using AutoMapper;
 
@@ -10,6 +11,7 @@ namespace AssignmentMVC_2.Profiles
         {
             CreateMemebrProfile();
             CreatPlanProfile();
+            CreateTrainerProfile();
 
         }
         private void CreateMemebrProfile()
@@ -39,6 +41,42 @@ namespace AssignmentMVC_2.Profiles
         private void CreatPlanProfile()
         {
             CreateMap<Plan, PlanViewModel>();
+        }
+        private void CreateTrainerProfile()
+        {
+            CreateMap<Trainer, TrainerViewModel>()
+            .ForMember(t => t.Speciality, opt => opt.MapFrom(t => t.speciality.ToString()))
+            .ForMember(t => t.Address, opt => opt.MapFrom(t => $"{t.Address.Building}-{t.Address.Street}-{t.Address.City}"));
+            CreateMap<Trainer, TrainerDetailsViewModel>()
+               .ForMember(t => t.Speciality, opt => opt.MapFrom(t => t.speciality.ToString()))
+            .ForMember(t => t.Address, opt => opt.MapFrom(t => $"{t.Address.Building}-{t.Address.Street}-{t.Address.City}"));
+             CreateMap<Trainer,TrainerToUpdateViewModel>()
+                               .ForMember(t => t.Speciality, opt => opt.MapFrom(t => t.speciality.ToString()))
+            .ForMember(t => t.Address, opt => opt.MapFrom(t => $"{t.Address.Building}-{t.Address.Street}-{t.Address.City}"));
+            CreateMap<TrainerToUpdateViewModel, Trainer>()
+           .ForMember(t => t.speciality, opt => opt.MapFrom(t => t.Speciality.ToString()))
+            .ForMember(t => t.Address, opt => opt.MapFrom(src => new Address
+             {
+                 Building = src.BuildingNumber,
+                 Street = src.Street,
+                 City = src.City
+             }));
+            CreateMap<TrainerCreateViewModelClass, Trainer>()
+           .ForMember(t => t.speciality, opt => opt.MapFrom(t => t.Speciality.ToString()))
+            .ForMember(t => t.Address, opt => opt.MapFrom(src => new Address
+             {
+                 Building = src.BuildingNumber,
+                 Street = src.Street,
+                 City = src.City
+             }));
+        
+            CreateMap<Trainer, TrainerDeletedViewModel>().ReverseMap()
+            .ForMember(t => t.speciality, t => t.MapFrom(t => t.Speciality.ToString()));
+
+
+
+
+
         }
     }
 }

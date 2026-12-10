@@ -14,7 +14,7 @@ namespace AssignmentMVC_2
             {
                await gymDbContext.Database.MigrateAsync();
             }
-            var DataPath=Path.Combine(App.Environment.ContentRootPath,"wwwroot","File.json");
+            var DataPath = Path.Combine(App.Environment.ContentRootPath,"wwwroot","File.Json");
 
 
             await GymDataSeeding.SeedDataAsync(gymDbContext, DataPath);

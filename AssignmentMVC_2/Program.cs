@@ -21,6 +21,8 @@ namespace AssignmentMVC_2
             builder.Services.AddScoped<IplanService,PlanService>();
             builder.Services.AddScoped<IMemberServces, MemberSerivces>();
             builder.Services.AddScoped<IMembersRepositry, MembersRepositry>();
+            builder.Services.AddScoped<ITrainerServces, TrainerService>();
+            builder.Services.AddScoped<ITrainerRapositry, TrainerRapositry>();
             builder.Services.AddAutoMapper(opt=>
             {
                 opt.AddProfile<MemberProfile>();

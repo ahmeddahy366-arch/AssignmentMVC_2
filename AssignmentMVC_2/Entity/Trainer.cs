@@ -6,5 +6,6 @@ namespace Assignment_MVC_2.Entity
     {
         public Speciality speciality { get; set; } = default!;
         public ICollection<Session>sessions { get; set; }= default!;
+     
     }
 }
