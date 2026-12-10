@@ -27,7 +27,7 @@ namespace AssignmentMVC_2.Repositorys.Classes
 
         public async Task<bool> AddTrainerAsync(Trainer trainer, CancellationToken ct = default)
         {
-            gymDbContext.Trainers.Add(trainer);
+            gymDbContext.Trainers.Update(trainer);
             return await SaveChangesAsync(ct) > 0;
         }
         private async Task<int> SaveChangesAsync(CancellationToken ct = default)

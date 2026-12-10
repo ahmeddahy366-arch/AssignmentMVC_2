@@ -10,8 +10,11 @@ namespace AssignmentMVC_2.Services.Classes
 {
     public class TrainerService(ITrainerRapositry trainerRepository,IMapper _mapper) : ITrainerServces
     {
-        public async Task<bool> AddTrainerAsync(TrainerToUpdateViewModel trainerToUpdateViewModel, CancellationToken ct = default)
+        public async Task<bool> EditTrainerAsync(TrainerToUpdateViewModel trainerToUpdateViewModel, CancellationToken ct = default)
         {
+            if (trainerToUpdateViewModel is null) return false;
+            if (await trainerRepository.AnyAsync(t => t.Phone == trainerToUpdateViewModel.Phone && t.Id!= trainerToUpdateViewModel.id)) return false;
+            if (await trainerRepository.AnyAsync(t => t.Email == trainerToUpdateViewModel.Email && t.Id != trainerToUpdateViewModel.id)) return false;
             var trainer = _mapper.Map<Trainer>(trainerToUpdateViewModel);
             if (trainer is null) return false;
 

@@ -10,7 +10,7 @@ namespace AssignmentMVC_2.Services.Interfaces
         public Task<TrainerDetailsViewModel?> GetTrainerAsync(int id, CancellationToken ct = default);
         public Task<TrainerDeletedViewModel?> GetTrainerBYIdAsync(int id, CancellationToken ct = default);
         public Task<TrainerToUpdateViewModel?> GetTrainerByIdAsync(int id, CancellationToken ct = default);
-        public Task<bool> AddTrainerAsync(TrainerToUpdateViewModel trainerToUpdateViewModel,CancellationToken ct=default);
+        public Task<bool> EditTrainerAsync(TrainerToUpdateViewModel trainerToUpdateViewModel,CancellationToken ct=default);
         public Task<bool> CreateTrainerAsync(TrainerCreateViewModelClass TrainerCreateViewModelClass, CancellationToken ct=default);
         public Task<bool> DeleteTrainerAsync(TrainerDeletedViewModel trainer, CancellationToken ct = default);
         

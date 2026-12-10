@@ -44,17 +44,22 @@ namespace AssignmentMVC_2.Controllers
             {
                 ModelState.AddModelError(string.Empty, "Please correct the errors in the form.");
             }
-            var result = await trainerService.AddTrainerAsync(trainerToUpdateViewModel, ct);
-      
-            if(!result)
+            var result = await trainerService.EditTrainerAsync(trainerToUpdateViewModel, ct);
+
+            if (!result)
             {
                 TempData["ErrorMessage"] = "Failed to update trainer. Please try again.";
                 return View(trainerToUpdateViewModel);
             }
+            else
+            {
 
-            TempData["successMessage"] = "Trainer updated successfully.";
+                TempData["successMessage"] = "Trainer updated successfully.";
 
-            return RedirectToAction("Index");
+                return RedirectToAction("Index");
+            }
+
+          
         }
         public IActionResult Create()
         {

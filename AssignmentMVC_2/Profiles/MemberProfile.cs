@@ -50,9 +50,10 @@ namespace AssignmentMVC_2.Profiles
             CreateMap<Trainer, TrainerDetailsViewModel>()
                .ForMember(t => t.Speciality, opt => opt.MapFrom(t => t.speciality.ToString()))
             .ForMember(t => t.Address, opt => opt.MapFrom(t => $"{t.Address.Building}-{t.Address.Street}-{t.Address.City}"));
-             CreateMap<Trainer,TrainerToUpdateViewModel>()
-                               .ForMember(t => t.Speciality, opt => opt.MapFrom(t => t.speciality.ToString()))
-            .ForMember(t => t.Address, opt => opt.MapFrom(t => $"{t.Address.Building}-{t.Address.Street}-{t.Address.City}"));
+            CreateMap<Trainer, TrainerToUpdateViewModel>()
+           .ForMember(t => t.BuildingNumber, src => src.MapFrom(t => t.Address.Building))
+           .ForMember(t => t.Street, src => src.MapFrom(t => t.Address.Street))
+           .ForMember(t => t.City, src => src.MapFrom(t => t.Address.City));
             CreateMap<TrainerToUpdateViewModel, Trainer>()
            .ForMember(t => t.speciality, opt => opt.MapFrom(t => t.Speciality.ToString()))
             .ForMember(t => t.Address, opt => opt.MapFrom(src => new Address
