@@ -3,6 +3,7 @@ using Assignment_MVC_2.Entity;
 using AssignmentMVC_2.Repositorys.Interface;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace AssignmentMVC_2.Repositorys.Classes
 {
@@ -15,11 +16,13 @@ namespace AssignmentMVC_2.Repositorys.Classes
             _gymDb = gymDb;
 
         }
-        public async Task<IEnumerable<Plan>> GetPlansAsync( CancellationToken ct=default)
+        public async Task<IEnumerable<Plan>> GetPlansAsync(Expression<Func<Plan, bool>>? predicate, CancellationToken ct=default)
         {
-         var plan =await _gymDb.Plans.AsNoTracking().ToListAsync(ct);
+            return predicate is null ?
+                   await _gymDb.Plans.AsNoTracking().ToListAsync(ct)
+                   : await _gymDb.Plans.AsNoTracking().Where(predicate).ToListAsync(ct);
 
-            return plan;
+           
         }
 
         public async Task<Plan?> PlanAsync(int id, CancellationToken ct = default)

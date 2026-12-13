@@ -1,7 +1,7 @@
 ﻿using Assignment_MVC_2.Entity;
 using AssignmentMVC_2.Repositorys.Interface;
 using AssignmentMVC_2.Services.Interfaces;
-using AssignmentMVC_2.ViewModel;
+using AssignmentMVC_2.ViewModel.MemberViewModels;
 using AutoMapper;
 
 namespace AssignmentMVC_2.Services.Classes
@@ -19,7 +19,7 @@ namespace AssignmentMVC_2.Services.Classes
         public async Task<IEnumerable<MemberViewModel>> GetMembersAsync(CancellationToken ct = default)
         {
 
-            var members = await _membersRepositry.GetMembersAsync(ct);
+            var members = await _membersRepositry.GetAsync(ct);
             var MemberViewModel = _mapper.Map<IEnumerable<MemberViewModel>>(members);
            
                
@@ -28,7 +28,7 @@ namespace AssignmentMVC_2.Services.Classes
 
         public async Task<MemberViewModel?> GetMemberByIdAsync(int id, CancellationToken ct = default)
         {
-           var member = await _membersRepositry.GetMemberByIdAsync(id, ct);
+           var member = await _membersRepositry.GetByIdAsync(id, ct);
             if(member is null)
             {
                 return null;
@@ -45,7 +45,7 @@ namespace AssignmentMVC_2.Services.Classes
                 return false;
             if (await _membersRepositry.AnyAsync(m => m.Phone == CreateMemberViewModel.Phone)) return false;
             var member = _mapper.Map<Member>(CreateMemberViewModel);
-         var resualt=   await _membersRepositry.AddMemberAsync(member, ct);
+         var resualt=   await _membersRepositry.CreateAsync(member, ct);
 
 
             return resualt>0;
@@ -56,7 +56,7 @@ namespace AssignmentMVC_2.Services.Classes
         async Task<EditeMemberVIewMode?> IMemberServces.GetMemberAsync( int Id,CancellationToken ct)
         {
             
-         var member = await _membersRepositry.GetMemberByIdAsync(Id, ct);
+         var member = await _membersRepositry.GetByIdAsync(Id, ct);
             if(member is null)
             {
                 return null;
@@ -86,15 +86,19 @@ namespace AssignmentMVC_2.Services.Classes
             if (  MemberAny2 ||  MemberAny) return false;
           
           var EditMember= _mapper.Map<Member>(editeMemberVIewMode);
-            var resualt = await _membersRepositry.UpdateMemberAsync(EditMember, ct);
-            return resualt;
+            var resualt = await _membersRepositry.UpdateAsync(EditMember, ct);
+
+            return resualt>0;
         }
 
         public async Task<bool> DeleteMemberById(int id, CancellationToken ct = default)
         {
-           var resualt=await _membersRepositry.Delete(id);
+            var Member = await _membersRepositry.GetAsync(t => t.Id == id,ct);
+            if (Member == null) return false;
+
+           var resualt=await _membersRepositry.DeletAsync(Member);
           
-            return resualt;
+            return resualt>0;
             
 
         }

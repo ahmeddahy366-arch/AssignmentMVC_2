@@ -23,6 +23,8 @@ namespace AssignmentMVC_2
             builder.Services.AddScoped<IMembersRepositry, MembersRepositry>();
             builder.Services.AddScoped<ITrainerServces, TrainerService>();
             builder.Services.AddScoped<ITrainerRapositry, TrainerRapositry>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+            builder.Services.AddScoped(typeof(IGenericIntreface<>), typeof(GenericInterface<>));
             builder.Services.AddAutoMapper(opt=>
             {
                 opt.AddProfile<MemberProfile>();

@@ -1,4 +1,4 @@
-﻿namespace AssignmentMVC_2.ViewModel
+﻿namespace AssignmentMVC_2.ViewModel.TrainerViewModel
 {
     public class TrainerDeletedViewModel
     {

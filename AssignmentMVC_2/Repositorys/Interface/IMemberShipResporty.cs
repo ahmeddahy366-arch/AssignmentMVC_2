@@ -3,8 +3,12 @@ using System.Linq.Expressions;
 
 namespace AssignmentMVC_2.Repositorys.Interface
 {
-    public interface IMemberShipResporty
+    public interface IMemberShipResporty:IGenericIntreface<MemberShip>
     {
-        Task<bool> AnyAsync(Expression<Func<MemberShip,bool>> expression, CancellationToken ct = default);
+        Task<IEnumerable<MemberShip>> GetMemberShipsAsync(Expression<Func<MemberShip, bool>>? expression = null, CancellationToken ct = default);
+         Task<bool> CancelMemebrShip(int id, CancellationToken ct = default);
+        Task<DateTime?> LasteEndDate(int MemberId, DateTime now, CancellationToken ct = default);
+
+
     }
 }

@@ -1,5 +1,5 @@
 ﻿using Assignment_MVC_2.Entity;
-using AssignmentMVC_2.ViewModel;
+using AssignmentMVC_2.ViewModel.TrainerViewModel;
 using System.Linq.Expressions;
 
 namespace AssignmentMVC_2.Services.Interfaces

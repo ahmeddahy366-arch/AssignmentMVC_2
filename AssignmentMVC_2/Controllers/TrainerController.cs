@@ -1,6 +1,6 @@
 ﻿using Assignment_MVC_2.Entity;
 using AssignmentMVC_2.Services.Interfaces;
-using AssignmentMVC_2.ViewModel;
+using AssignmentMVC_2.ViewModel.TrainerViewModel;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel;
 

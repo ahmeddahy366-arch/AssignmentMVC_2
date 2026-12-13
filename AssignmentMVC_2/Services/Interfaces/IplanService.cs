@@ -1,4 +1,4 @@
-using AssignmentMVC_2.ViewModel;
+using AssignmentMVC_2.ViewModel.PlanViewModel;
 
 namespace AssignmentMVC_2.Services.Interfaces
 {

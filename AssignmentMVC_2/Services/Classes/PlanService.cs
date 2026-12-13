@@ -1,6 +1,6 @@
 using AssignmentMVC_2.Repositorys.Interface;
 using AssignmentMVC_2.Services.Interfaces;
-using AssignmentMVC_2.ViewModel;
+using AssignmentMVC_2.ViewModel.PlanViewModel;
 using AutoMapper;
 
 namespace AssignmentMVC_2.Services.Classes
@@ -20,7 +20,7 @@ namespace AssignmentMVC_2.Services.Classes
 
         public async Task<List<PlanViewModel>> GetPlansAsync(CancellationToken ct)
         {
-            var plans = await _iplanRepository.GetPlansAsync(ct);
+            var plans = await _iplanRepository.GetPlansAsync(predicate: null, ct: ct);
            return _mapper.Map<List<PlanViewModel>>(plans);
         }
 

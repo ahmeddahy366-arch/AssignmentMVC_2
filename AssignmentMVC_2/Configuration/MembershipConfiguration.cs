@@ -12,7 +12,8 @@ namespace Assignment_MVC_2.Configuration
             builder.HasOne(me => me.Plan).WithMany(p => p.MemberShip);
             builder.HasOne(me => me.Member).WithMany(m => m.MemberShip);
 
-            builder.Property(me => me.StartDate).HasDefaultValueSql("Getdate()");
+            builder.Property(me => me.CreateAt).HasDefaultValueSql("Getdate()");
+
         }
     }
 }

@@ -13,8 +13,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AssignmentMVC_2.Migrations
 {
     [DbContext(typeof(GymDbContext))]
-    [Migration("20261123191604_intialGymSystem")]
-    partial class intialGymSystem
+    [Migration("20261213160713_intial")]
+    partial class intial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -58,7 +58,7 @@ namespace AssignmentMVC_2.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(11)");
 
-                    b.Property<DateTime>("UpdateAt")
+                    b.Property<DateTime?>("UpdateAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("photo")
@@ -105,7 +105,9 @@ namespace AssignmentMVC_2.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreateAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("Getdate()");
 
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
@@ -121,7 +123,7 @@ namespace AssignmentMVC_2.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("Getdate()");
 
-                    b.Property<DateTime>("UpdateAt")
+                    b.Property<DateTime?>("UpdateAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -161,7 +163,7 @@ namespace AssignmentMVC_2.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("UpdateAt")
+                    b.Property<DateTime?>("UpdateAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -199,7 +201,7 @@ namespace AssignmentMVC_2.Migrations
                     b.Property<int>("TrainerId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UpdateAt")
+                    b.Property<DateTime?>("UpdateAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -246,7 +248,7 @@ namespace AssignmentMVC_2.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(11)");
 
-                    b.Property<DateTime>("UpdateAt")
+                    b.Property<DateTime?>("UpdateAt")
                         .HasColumnType("datetime2");
 
                     b.Property<int>("speciality")

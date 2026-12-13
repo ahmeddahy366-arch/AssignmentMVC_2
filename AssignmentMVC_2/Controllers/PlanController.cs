@@ -1,5 +1,5 @@
 ﻿using AssignmentMVC_2.Services.Interfaces;
-using AssignmentMVC_2.ViewModel;
+using AssignmentMVC_2.ViewModel.PlanViewModel;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AssignmentMVC_2.Controllers

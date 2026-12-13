@@ -1,6 +1,9 @@
 ﻿using Assignment_MVC_2.Enm;
 using Assignment_MVC_2.Entity;
-using AssignmentMVC_2.ViewModel;
+using AssignmentMVC_2.ViewModel.MemberShipsViewModel;
+using AssignmentMVC_2.ViewModel.MemberViewModels;
+using AssignmentMVC_2.ViewModel.PlanViewModel;
+using AssignmentMVC_2.ViewModel.TrainerViewModel;
 using AutoMapper;
 
 namespace AssignmentMVC_2.Profiles
@@ -12,6 +15,7 @@ namespace AssignmentMVC_2.Profiles
             CreateMemebrProfile();
             CreatPlanProfile();
             CreateTrainerProfile();
+            CreateMemberShipProfile();
 
         }
         private void CreateMemebrProfile()
@@ -75,6 +79,17 @@ namespace AssignmentMVC_2.Profiles
             .ForMember(t => t.speciality, t => t.MapFrom(t => t.Speciality.ToString()));
 
 
+
+
+
+        }
+        private void CreateMemberShipProfile()
+        {
+            CreateMap<MemberShip, MemberShipViewModel>()
+            .ForMember(m => m.PlanName, opt => opt.MapFrom(s => s.Plan.Name))
+            .ForMember(m => m.MemberName, opt => opt.MapFrom(s => s.Member.Name));
+            CreateMap<Plan, PlanSelectAllAsync>();
+            CreateMap<Member, MemberSelectAllAsync>();
 
 
 

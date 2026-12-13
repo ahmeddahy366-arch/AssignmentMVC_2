@@ -1,5 +1,5 @@
 ﻿using Assignment_MVC_2.Entity;
-using AssignmentMVC_2.ViewModel;
+using AssignmentMVC_2.ViewModel.MemberViewModels;
 
 namespace AssignmentMVC_2.Services.Interfaces
 {

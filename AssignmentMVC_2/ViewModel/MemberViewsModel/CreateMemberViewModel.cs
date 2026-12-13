@@ -1,7 +1,7 @@
 ﻿using Assignment_MVC_2.Enm;
 using System.ComponentModel.DataAnnotations;
 
-namespace AssignmentMVC_2.ViewModel
+namespace AssignmentMVC_2.ViewModel.MemberViewModels
 {
     public class CreateMemberViewModel
     {
