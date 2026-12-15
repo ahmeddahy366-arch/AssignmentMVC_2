@@ -32,6 +32,7 @@ namespace AssignmentMVC_2.Repositorys.Classes
             return await SaveChangesAsync();
 
         }
+      
 
         public Task<Entity?> GetAsync(System.Linq.Expressions.Expression<Func<Entity, bool>> predicate, CancellationToken ct = default)
         {

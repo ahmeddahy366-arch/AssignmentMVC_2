@@ -181,7 +181,9 @@ namespace AssignmentMVC_2.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreateAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("Getdate()");
 
                     b.Property<string>("Description")
                         .IsRequired()

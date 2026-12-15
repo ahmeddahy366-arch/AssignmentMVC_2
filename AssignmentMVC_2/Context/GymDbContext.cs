@@ -9,6 +9,7 @@ namespace Assignment_MVC_2.Context
         public GymDbContext(DbContextOptions<GymDbContext> options):base(options)
         {
             
+            
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -8,6 +8,5 @@ namespace AssignmentMVC_2.Repositorys.Interface
     {
 
 
-
     }
 }
