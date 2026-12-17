@@ -17,8 +17,11 @@ namespace AssignmentMVC_2.Repositorys.Classes
             _context = context;
         }
 
-      
+        public async  Task<string>? GetPhotoAsync(int id, CancellationToken ct = default)
+        {
+            return await _context.Members.AsNoTracking().Where(m => m.Id == id).Select(m => m.photo).FirstOrDefaultAsync(ct);
         }
+    }
     }
     
 

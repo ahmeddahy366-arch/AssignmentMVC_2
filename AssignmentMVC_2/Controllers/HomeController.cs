@@ -1,4 +1,5 @@
 using AssignmentMVC_2.Models;
+using AssignmentMVC_2.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -7,15 +8,19 @@ namespace AssignmentMVC_2.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly IAnalyticService _analyticService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger,IAnalyticService analyticService)
         {
             _logger = logger;
+            this._analyticService = analyticService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var viewModelAnaliytic=await _analyticService.GetAllCountAsync();
+            return View(viewModelAnaliytic);
+           
         }
 
         public IActionResult Privacy()
@@ -28,5 +33,6 @@ namespace AssignmentMVC_2.Controllers
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
+        
     }
 }

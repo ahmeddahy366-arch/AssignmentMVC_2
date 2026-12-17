@@ -11,6 +11,7 @@ namespace AssignmentMVC_2.Services.Interfaces
         Task<EditeMemberVIewMode?>  GetMemberAsync( int Id   ,CancellationToken ct = default);
         Task<bool> EditMemberAsync(EditeMemberVIewMode editeMemberVIewMode,CancellationToken ct=default);
         Task<bool> DeleteMemberById(int id ,CancellationToken ct =default);
+        Task<string> GetMemberPhotoAsync(int MemebrId, CancellationToken ct = default);
 
     }
 }

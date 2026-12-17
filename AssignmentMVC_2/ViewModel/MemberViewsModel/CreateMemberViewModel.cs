@@ -4,7 +4,10 @@ using System.ComponentModel.DataAnnotations;
 namespace AssignmentMVC_2.ViewModel.MemberViewModels
 {
     public class CreateMemberViewModel
-    {
+   {
+        [Required(ErrorMessage = "Photo is required")]
+        [Display(Name = "photo")]
+        public IFormFile PhotoFile { get; set; }
         [Required(ErrorMessage = "Name is required")]
         [StringLength(100, MinimumLength = 3, ErrorMessage = "Name must be between 3 and 100 characters")]
         public string Name { get; set; } = default!;

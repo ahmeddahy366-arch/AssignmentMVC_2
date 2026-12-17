@@ -2,6 +2,7 @@
 using Assignment_MVC_2.Entity;
 using AssignmentMVC_2.Repositorys.Interface;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace AssignmentMVC_2.Repositorys.Classes
 {       
@@ -67,6 +68,11 @@ namespace AssignmentMVC_2.Repositorys.Classes
                 Console.WriteLine(ex);
                 return 0;
             }
+        }
+
+        public async Task<int> CountAsync(Expression<Func<Entity, bool>> ?predected, CancellationToken ct = default)
+        {
+            return predected is null ? await _gymDbContext.Set<Entity>().CountAsync(ct) : await _gymDbContext.Set<Entity>().CountAsync(predected,ct);
         }
     }
 }

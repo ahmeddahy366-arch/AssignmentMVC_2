@@ -6,5 +6,6 @@ namespace AssignmentMVC_2.Repositorys.Interface
 {
     public interface IMembersRepositry : IGenericIntreface<Member>
     {
+        Task<string>? GetPhotoAsync(int id,CancellationToken ct=default);
     }
 }

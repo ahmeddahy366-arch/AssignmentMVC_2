@@ -13,6 +13,8 @@ namespace AssignmentMVC_2.Repositorys.Interface
         public Task<bool> AnyAsync(Expression<Func<Entity, bool>> predicate, CancellationToken ct = default);
         public Task<int> CreateAsync(Entity entity, CancellationToken ct = default);
         public Task<int> DeletAsync(Entity entity, CancellationToken ct = default);
+        public Task<int> CountAsync(Expression<Func<Entity,bool>> ?predected,CancellationToken ct =default);
+
 
 
     }

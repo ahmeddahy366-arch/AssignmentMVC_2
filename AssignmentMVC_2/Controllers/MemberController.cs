@@ -7,9 +7,12 @@ namespace AssignmentMVC_2.Controllers
     public class MemberController : Controller
     {
         private readonly IMemberServces _memberService;
-        public MemberController(IMemberServces memberService)
+        private readonly IAttachmentService _attachmentService;
+
+        public MemberController(IMemberServces memberService,IAttachmentService attachmentService)
         {
             _memberService = memberService;
+            this._attachmentService = attachmentService;
         }
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
@@ -37,21 +40,18 @@ namespace AssignmentMVC_2.Controllers
         {
             if (!ModelState.IsValid)
             {
-                TempData["ErrorMessage"] = "Please correct the errors in the form.";
                 return View(createMemberViewModel);
             }
-            var NewMember = await _memberService.AddMemberAsync(createMemberViewModel);
-            if (!NewMember)
+
+            var isAdded = await _memberService.AddMemberAsync(createMemberViewModel);
+            if (!isAdded)
             {
                 ModelState.AddModelError(string.Empty, "Failed to add member. Please try again.");
                 return View(createMemberViewModel);
             }
-            else
-            {
-                TempData["SuccessMessage"] = "Member added successfully.";
-                return RedirectToAction("Index");
-            }
 
+            TempData["SuccessMessage"] = "Member added successfully.";
+            return RedirectToAction(nameof(Index));
 
         }
         public async Task<IActionResult> Edit(int id,CancellationToken ct=default)
@@ -115,6 +115,16 @@ namespace AssignmentMVC_2.Controllers
 
             TempData["SuccessMessage"] = "Member deleted successfully.";
             return RedirectToAction("Index");
+        }
+        [HttpGet]
+        public async Task<IActionResult> Photos(int id ,CancellationToken ct =default)
+        {
+         var photo= await _memberService.GetMemberPhotoAsync(id, ct);
+            if (string.IsNullOrEmpty(photo)) return NotFound();
+        var file = _attachmentService.Getfile(photo, "MemberPhotos");
+
+            return File(file.Value.fileStream, file.Value.contentType);
+
         }
     }
 }
