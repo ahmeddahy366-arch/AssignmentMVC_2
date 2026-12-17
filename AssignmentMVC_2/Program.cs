@@ -1,15 +1,43 @@
+using Assignment_MVC_2.Context;
+using AssignmentMVC_2.Repositorys.Classes;
+using AssignmentMVC_2.Repositorys.Interface;
+using AssignmentMVC_2.Services.Interfaces;
+using AssignmentMVC_2.Services.Classes;
+using Microsoft.EntityFrameworkCore;
+using AssignmentMVC_2.Profiles;
+
 namespace AssignmentMVC_2
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IplanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMemberShipResporty, MemberShipResporty>();
+            builder.Services.AddScoped<IplanService,PlanService>();
+            builder.Services.AddScoped<IMemberServces, MemberSerivces>();
+            builder.Services.AddScoped<IMembersRepositry, MembersRepositry>();
+            builder.Services.AddScoped<ITrainerServces, TrainerService>();
+            builder.Services.AddScoped<ITrainerRapositry, TrainerRapositry>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+            builder.Services.AddScoped(typeof(IGenericIntreface<>), typeof(GenericInterface<>));
+            builder.Services.AddScoped<ISessionRepositry, SessionRepositry>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddAutoMapper(opt=>
+            {
+                opt.AddProfile<MemberProfile>();
+            });
+
+            builder.Services.AddDbContext<GymDbContext>(option=>
+            option.UseSqlServer(builder.Configuration.GetConnectionString("DefualtConnection"))
+            );
 
             var app = builder.Build();
+            await app.MigrationsAndDataSedding();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
