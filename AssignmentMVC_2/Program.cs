@@ -5,6 +5,8 @@ using AssignmentMVC_2.Services.Interfaces;
 using AssignmentMVC_2.Services.Classes;
 using Microsoft.EntityFrameworkCore;
 using AssignmentMVC_2.Profiles;
+using Microsoft.AspNetCore.Identity;
+using AssignmentMVC_2.Settings;
 
 namespace AssignmentMVC_2
 {
@@ -29,6 +31,24 @@ namespace AssignmentMVC_2
             builder.Services.AddScoped<ISessionService, SessionService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddScoped<IAnalyticService, AnalyticService>();
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(option =>
+            {
+                option.User.RequireUniqueEmail = true;
+                option.Lockout.MaxFailedAccessAttempts = 5;
+                option.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromHours(5);
+
+            })
+                .AddEntityFrameworkStores<GymDbContext>()
+                .AddDefaultTokenProviders();
+            builder.Services.Configure<DataProtectionTokenProviderOptions>(option =>
+            {
+                option.TokenLifespan = TimeSpan.FromHours(2);
+                });
+            builder.Services.AddScoped<IMailServices, MailServices>();
+
+            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSetting")
+
+            );
             builder.Services.AddAutoMapper(opt=>
             {
                 opt.AddProfile<MemberProfile>();
@@ -50,14 +70,16 @@ namespace AssignmentMVC_2
             }
 
             app.UseHttpsRedirection();
+            app.UseStaticFiles();
             app.UseRouting();
+            app.UseAuthentication();
 
             app.UseAuthorization();
 
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Account}/{action=Login}/{id?}")
                 .WithStaticAssets();
 
             app.Run();

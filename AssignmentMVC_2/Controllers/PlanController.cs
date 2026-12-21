@@ -1,5 +1,6 @@
 ﻿using AssignmentMVC_2.Services.Interfaces;
 using AssignmentMVC_2.ViewModel.PlanViewModel;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AssignmentMVC_2.Controllers
@@ -21,6 +22,8 @@ namespace AssignmentMVC_2.Controllers
             return View(planViewModels);
 
         }
+
+        [Authorize(Roles = "SuperAdmin")]
         public async Task<IActionResult> Edit(int id, CancellationToken ct)
         {
             var planViewModel = await _planService.PlanAsync(id, ct);
@@ -33,6 +36,7 @@ namespace AssignmentMVC_2.Controllers
         }
 
         [HttpPost]
+
         public async Task<IActionResult> Edit(int id, EditPlanViewModel PLan, CancellationToken ct = default)
         {
             if (!ModelState.IsValid)

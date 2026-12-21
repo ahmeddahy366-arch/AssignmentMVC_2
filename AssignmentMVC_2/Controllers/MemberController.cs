@@ -1,9 +1,12 @@
 ﻿using AssignmentMVC_2.Services.Interfaces;
 using AssignmentMVC_2.ViewModel.MemberViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AssignmentMVC_2.Controllers
 {
+    [Authorize(Roles ="SuperAdmin")]
+
     public class MemberController : Controller
     {
         private readonly IMemberServces _memberService;

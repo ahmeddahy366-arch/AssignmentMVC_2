@@ -8,6 +8,9 @@ namespace Assignment_MVC_2.Configuration
     {
         public void Configure(EntityTypeBuilder<Plan> builder)
         {
+            builder.Property(p => p.Price)
+                .HasPrecision(18, 2);
+
             builder.ToTable(p => p.HasCheckConstraint("Ch_DurationDays", "DurationDays between 1 and 365"));
         }
     }
